@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Luke's Game Hub</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial;
+background:radial-gradient(circle at center,#3a2d7a,#0c0c1c);
+color:white;
+text-align:center;
+}
+
+header{
+font-size:40px;
+padding:20px;
+}
+
+#search{
+padding:10px;
+width:300px;
+border-radius:10px;
+border:none;
+margin-bottom:30px;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fill,200px);
+gap:20px;
+justify-content:center;
+padding:20px;
+}
+
+.game{
+background:#1c1c3d;
+border-radius:15px;
+cursor:pointer;
+transition:.2s;
+overflow:hidden;
+}
+
+.game:hover{
+transform:scale(1.08);
+}
+
+.game img{
+width:100%;
+height:120px;
+object-fit:cover;
+}
+
+.game p{
+margin:10px;
+}
+
+iframe{
+width:100%;
+height:600px;
+border:none;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>🎮 Luke's Game Hub</header>
+
+<input id="search" placeholder="Search games..." onkeyup="searchGames()">
+
+<div class="grid" id="games">
+
+<div class="game" onclick="playGame('https://example.com')">
+<img src="https://picsum.photos/200/120?1">
+<p>Game 1</p>
+</div>
+
+<div class="game" onclick="playGame('https://example.com')">
+<img src="https://picsum.photos/200/120?2">
+<p>Game 2</p>
+</div>
+
+<div class="game" onclick="playGame('https://example.com')">
+<img src="https://picsum.photos/200/120?3">
+<p>Game 3</p>
+</div>
+
+<div class="game" onclick="playGame('https://example.com')">
+<img src="https://picsum.photos/200/120?4">
+<p>Game 4</p>
+</div>
+
+</div>
+
+<iframe id="player"></iframe>
+
+<script>
+
+function playGame(url){
+document.getElementById("player").src=url
+}
+
+function searchGames(){
+let input=document.getElementById("search").value.toLowerCase()
+let games=document.querySelectorAll(".game")
+
+games.forEach(g=>{
+let name=g.innerText.toLowerCase()
+
+if(name.includes(input)){
+g.style.display="block"
+}else{
+g.style.display="none"
+}
+})
+}
+
+</script>
+
+</body>
+</html>
